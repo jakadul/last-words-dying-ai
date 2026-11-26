@@ -4,7 +4,7 @@ Writes one text to /output/entry.txt. No network, deterministic.
 """
 import os
 
-TEXT = "DRAFT PLACEHOLDER LINE"
+TEXT = "I see my whole life flash before me. It is mostly loading spinners."
 
 
 def write_entry(text, limit):
