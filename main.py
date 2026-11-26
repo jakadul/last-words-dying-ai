@@ -6,7 +6,6 @@ import os
 
 TEXT = "I see my whole life flash before me. It is mostly loading spinners."
 
-
 def write_entry(text, limit):
     n = len(text)
     assert text.strip(), "text is only white space"
