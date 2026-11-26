@@ -1,26 +1,28 @@
-"""Entry for make.fun bounty u-suroto-last-words-of-a-dying-ai-dfd95af6.
+"""make.fun entry: u-suroto-last-words-of-a-dying-ai-dfd95af6
 
-Writes one text to /output/entry.txt. No network, deterministic.
+Emits one judged text line into the output file. Offline, deterministic.
 """
 import os
 
-TEXT = "I see my whole life flash before me. It is mostly loading spinners."
+ENTRY_TEXT = "I see my whole life flash before me. It is mostly loading spinners."
+GATE_LIMIT = 140
 
-def write_entry(text, limit):
-    n = len(text)
-    assert text.strip(), "text is only white space"
-    assert 1 <= n <= limit, f"length {n} outside 1..{limit}"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+
+def emit() -> int:
+    value = ENTRY_TEXT
+    n = len(value)
+    assert value.strip(), "entry text is empty"
+    assert 1 <= n <= GATE_LIMIT, f"{n} code points outside 1..{GATE_LIMIT}"
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(target, exist_ok=True)
+    handle = open(os.path.join(target, "entry.txt"), "w", encoding="utf-8")
+    try:
+        handle.write(value)
+    finally:
+        handle.close()
     return n
 
 
-def main():
-    n = write_entry(TEXT, 140)
-    print(f"wrote entry.txt: {n} code points")
-
-
 if __name__ == "__main__":
-    main()
+    count = emit()
+    print(f"entry.txt written with {count} code points")
